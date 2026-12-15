@@ -1,0 +1,16 @@
+services:
+  httpbin:
+    image: kennethreitz/httpbin
+    # The image is amd64-only; this makes it run (emulated) on Apple Silicon too.
+    platform: linux/amd64
+    restart: unless-stopped
+
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      UPSTREAM_URL: http://httpbin:80
+    depends_on:
+      - httpbin
+    restart: unless-stopped
